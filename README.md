@@ -41,7 +41,6 @@
 - **Publication Figures (`figures/`):** 5 300-DPI PNG + SVG figures (`Figure_1` through `Figure_5`) + full provenance JSONs
 - **Reproducibility Capsule (`reproducibility_capsule/`):**
   - `DATA_ACCESSIONS.tsv` (`48` public archives), `spectra_exports/` (`31` adjudicated MGF/USI spectra + RDKit-verified `.smi`), `enzymology_exports/` (`223`-species `CPTAC-GC` alignment + BioPython-verified `.fasta`), `strike18_exports/` (`44`-endpoint dominance, `285`-pair collateral sensitivity, `30`-case 3-term cross-ratio, `B=1,000` guild nulls).
-- **Curation & Outreach Launch Kit (`outreach/`):** [`LAUNCH_KIT.md`](outreach/LAUNCH_KIT.md) — ready-to-submit UniProt Trap #20 ticket, PubPeer forensic notes, science media/Substack pitches, wet-lab briefs, and social thread copy.
 
 ---
 
