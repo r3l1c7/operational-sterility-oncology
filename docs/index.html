@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operational Sterility &amp; the Predictive-Dominance Boundary of Cancer</title>
+<meta name="description" content="Interactive oncology benchmark explorer across 12.99M clinical MS2 spectra, 1,303 DepMap/GDSC2/CTRPv2 cell lines, 992 longitudinal patient pairs, and 22 quarantined forensic traps. CC0 open science.">
+<style>
+:root {
+  --bg: #0b1020;
+  --surface: #121a30;
+  --surface2: #192340;
+  --border: #263459;
+  --text: #e8eefc;
+  --muted: #9aa8cc;
+  --cyan: #22d3ee;
+  --emerald: #10b981;
+  --rose: #f43f5e;
+  --amber: #f59e0b;
+  --violet: #a78bfa;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+  line-height: 1.55; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+/* Header / Hero */
+.hero {
+  background: radial-gradient(circle at 18% 10%, rgba(34,211,238,0.14), transparent 45%),
+              radial-gradient(circle at 85% 20%, rgba(244,63,94,0.12), transparent 45%),
+              linear-gradient(180deg, #0f172e 0%, #0b1020 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0 28px;
+}
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.badge {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted);
+}
+.badge.cc0 { border-color: rgba(16,185,129,0.5); color: #6ee7b7; background: rgba(16,185,129,0.1); }
+.badge.ci { border-color: rgba(34,211,238,0.5); color: #67e8f9; background: rgba(34,211,238,0.1); }
+h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.2vw, 2.55rem); line-height: 1.18; letter-spacing: -0.02em; }
+.subtitle { color: var(--muted); font-size: 1.04rem; max-width: 920px; margin: 0 0 22px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+}
+.kpi .val { font-size: 1.65rem; font-weight: 800; font-family: var(--mono); color: #fff; }
+.kpi .val.cyan { color: var(--cyan); }
+.kpi .val.rose { color: var(--rose); }
+.kpi .val.emerald { color: var(--emerald); }
+.kpi .val.amber { color: var(--amber); }
+.kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+/* Navigation Tabs */
+.tabs {
+  position: sticky; top: 0; z-index: 50; background: rgba(11,16,32,0.94);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+}
+.tab-bar { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; }
+.tab-btn {
+  background: transparent; color: var(--muted); border: 1px solid transparent;
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; white-space: nowrap;
+}
+.tab-btn:hover { color: #fff; background: var(--surface); }
+.tab-btn.active { color: #08101f; background: var(--cyan); border-color: var(--cyan); }
+
+/* Panels */
+.panel { display: none; padding: 26px 0 44px; }
+.panel.active { display: block; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px; margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 8px; font-size: 1.28rem; }
+.card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 16px; }
+.pill {
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+}
+.pill.active { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+.pill.rose.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+.pill.amber.active { background: var(--amber); color: #08101f; border-color: var(--amber); }
+input[type="search"], select {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 11px; font-size: 0.88rem;
+}
+
+/* Diverging Bar Chart */
+.bar-row {
+  display: grid; grid-template-columns: 230px 1fr 82px 132px; gap: 10px; align-items: center;
+  padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+}
+.bar-row:hover { background: var(--surface2); }
+.bar-row.selected { background: rgba(34,211,238,0.12); outline: 1px solid rgba(34,211,238,0.5); }
+.bar-track { position: relative; height: 18px; background: rgba(255,255,255,0.04); border-radius: 4px; overflow: hidden; }
+.bar-zero { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #64748b; }
+.bar-fill { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; }
+.tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.tag.state { background: rgba(34,211,238,0.16); color: #67e8f9; }
+.tag.genomic { background: rgba(244,63,94,0.18); color: #fda4af; }
+.tag.indet { background: rgba(148,163,184,0.15); color: #cbd5e1; }
+.tag.pos { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.callout {
+  border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08);
+  padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 12px 0 16px; font-size: 0.92rem;
+}
+.callout.emerald { border-left-color: var(--emerald); background: rgba(16,185,129,0.09); }
+.callout.cyan { border-left-color: var(--cyan); background: rgba(34,211,238,0.08); }
+.callout.rose { border-left-color: var(--rose); background: rgba(244,63,94,0.09); }
+
+/* Simulator Canvas */
+canvas { width: 100%; max-width: 720px; height: 270px; background: #080d1a; border: 1px solid var(--border); border-radius: 10px; display: block; }
+
+/* Figures */
+.fig-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.fig-card img { width: 100%; display: block; background: #fff; cursor: zoom-in; }
+.fig-card .cap { padding: 12px 14px; font-size: 0.85rem; }
+
+/* Footer */
+footer { border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--muted); font-size: 0.86rem; }
+
+@media (max-width: 760px) {
+  .bar-row { grid-template-columns: 150px 1fr 64px; }
+  .bar-row .col-tag { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge-row">
+      <span class="badge cc0">CC0 Public Domain &amp; MIT Code · Zero Authorship Tax</span>
+      <span class="badge ci">100% Public Archives · Reproducible Capsule Verified</span>
+      <span class="badge"><a href="https://github.com/Okidoki9903/unsolved-science/pull/183" target="_blank">UnsolvedScience.org PR #183 (CI Green)</a></span>
+      <span class="badge"><a href="https://github.com/r3l1c7/operational-sterility-oncology" target="_blank">GitHub Repo (@r3l1c7)</a></span>
+    </div>
+    <h1>Operational Sterility &amp; the Predictive-Dominance Boundary of Cancer</h1>
+    <p class="subtitle">
+      An interactive forensic audit across <strong>12.99 million clinical tandem mass spectra</strong>, <strong>1,303 cancer cell lines</strong> across 5 perturbation screens, <strong>992 longitudinal patient pairs</strong>, and <strong>22 quarantined attribution traps</strong>—built so any oncologist, bioinformatician, or wet lab can test every claim in 10 seconds and run 3 turnkey experiments with zero credit strings attached.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="val cyan">12,993,654</div><div class="lbl">Live clinical MS2 spectra audited (+1.50M benchmarks) · 22 traps quarantined</div></div>
+      <div class="kpi"><div class="val emerald">11/13 vs 7/7</div><div class="lbl">Regime 1 oncogene controls (Genomic) vs Ferroptosis &amp; 6/6 NAD+ (State-Dominant)</div></div>
+      <div class="kpi"><div class="val amber">99.46%</div><div class="lbl">DepMap 24Q4 lines (1,101/1,107) in undialyzed FBS · RPMI/DMEM shifts NAMPT (p=0.0024)</div></div>
+      <div class="kpi"><div class="val rose">49.3%–65.0%</div><div class="lbl">Solid-tumor metastases across 992 paired patients with 0 new canonical lineage drivers</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tab-bar">
+    <button class="tab-btn active" data-tab="t1">1. DNA vs State Boundary (44)</button>
+    <button class="tab-btn" data-tab="t2">2. DepMap Media Lie Detector (285)</button>
+    <button class="tab-btn" data-tab="t3">3. Zero-Driver Metastases &amp; Hysteresis</button>
+    <button class="tab-btn" data-tab="t4">4. 22-Trap Clinical Forensics &amp; ImP</button>
+    <button class="tab-btn" data-tab="t5">5. Steal 3 Free CC0 Experiments &amp; Papers</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- TAB 1: DOMINANCE -->
+  <section id="t1" class="panel active">
+    <div class="card">
+      <h2>Does Tumor DNA Predict Cell Death? (Symmetric Predictive Dominance &#x1D49F; = D<sub>S</sub> &minus; D<sub>G</sub>)</h2>
+      <p class="muted">
+        Zero-leakage 5&times;5 repeated stratified CV across <code>n = 1,303</code> cell lines (DepMap 24Q4 CRISPR, CTRPv2, Sanger GDSC2 8.5, PRISM), strictly excluding target self-expression.
+        <strong style="color:#fda4af">Negative &#x1D49F; = Genomic-Dominant</strong> (somatic drivers win).
+        <strong style="color:#67e8f9">Positive &#x1D49F; = State-Dominant</strong> (non-genetic metabolic/redox/epithelial state wins on a fixed genome). Click any endpoint to inspect exact R&sup2; and 95% bootstrap CI.
+      </p>
+      <div class="controls" id="dom-filters">
+        <button class="pill active" data-cat="ALL">All 44 Endpoints</button>
+        <button class="pill" data-cat="Positive_Genetic_Control">Positive Genetic Controls</button>
+        <button class="pill" data-cat="Ferroptosis_Redox_Axis">Ferroptosis / Redox (7/7 State)</button>
+        <button class="pill" data-cat="NAD_Salvage_Axis">NAD+ / NAMPT Axis</button>
+        <button class="pill" data-cat="Barrier_Signaling_Chemo">Barrier / Signaling / Chemo</button>
+        <input type="search" id="dom-search" placeholder="Filter drug or gene (e.g. KRAS, RSL3, Gemcitabine)...">
+      </div>
+      <div id="dom-detail" class="callout cyan" style="display:none"></div>
+      <div id="dom-chart"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: COLLATERAL SENSITIVITY & DEPMAP MEDIA -->
+  <section id="t2" class="panel">
+    <div class="card">
+      <h2>DepMap Media &amp; Doubling-Time Lie Detector (285 Drug&ndash;Node Pairs)</h2>
+      <div class="callout">
+        <strong>Preclinical Screening Shockwave:</strong> Decoding <code>1,107/1,178</code> DepMap 24Q4 formulations proves <strong>99.46% (1,101/1,107)</strong> use <strong>undialyzed FBS</strong> (0 dialyzed FBS), and basal <code>RPMI vs DMEM</code> shifts solid-tumor <code>CRISPR_NAMPT</code> (<code>p = 0.0024</code>). Switch tiers below to see 2D division-rate artifacts (<code>SLC29A1</code>/<code>CDA</code> on CTRP Gemcitabine) attenuate while <strong>invariant collateral-sensitivity trapdoors</strong> (<code>NNMT</code>, <code>KYNU</code>, <code>IDO1</code>, <code>NAPRT</code>) hold solid.
+      </div>
+      <div class="controls">
+        <span class="muted" style="font-size:0.84rem;font-weight:700">Adjustment Tier:</span>
+        <button class="pill active" data-tier="0">Tier 0: Raw 2D (G+Lineage)</button>
+        <button class="pill amber" data-tier="1">Tier 1: +Growth &amp; Media Adjusted</button>
+        <button class="pill rose" data-tier="2">Tier 2: +Exp Doubling Time</button>
+        <input type="search" id="col-search" placeholder="Search gene or drug...">
+      </div>
+      <div class="controls" id="gene-chips">
+        <span class="muted" style="font-size:0.82rem">Quick Trapdoors:</span>
+        <button class="pill" data-gene="">All Genes</button>
+        <button class="pill" data-gene="NNMT">NNMT (GEM Res &harr; Ferro Sens)</button>
+        <button class="pill" data-gene="KYNU">KYNU (NAMPTi Res &harr; DHODHi Sens)</button>
+        <button class="pill" data-gene="IDO1">IDO1 (NAMPTi Res &harr; GEM/GPX4 Sens)</button>
+        <button class="pill" data-gene="NAPRT">NAPRT (Dual Shield)</button>
+        <button class="pill" data-gene="SLC29A1">SLC29A1 (T1/2 Attenuates on GEM)</button>
+        <button class="pill" data-gene="CDA">CDA (T1/2 Attenuates on GEM)</button>
+        <button class="pill" data-gene="AIFM2">AIFM2/FSP1</button>
+      </div>
+      <div id="col-summary" class="muted" style="margin-bottom:10px;font-size:0.86rem"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Switch Gene</th>
+              <th>Drug / Perturbation</th>
+              <th>n</th>
+              <th>Partial &rho; (+ Res / &minus; Sens)</th>
+              <th>BH-FDR (285)</th>
+              <th>Direction &amp; Stability</th>
+            </tr>
+          </thead>
+          <tbody id="col-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LONGITUDINAL METASTASES & HYSTERESIS SIMULATOR -->
+  <section id="t3" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>The "Zero-New-Driver" Metastasis Wall (992 Patient Pairs)</h2>
+        <p class="muted">
+          Across 6 public cBioPortal longitudinal cohorts, <strong>49.3%&ndash;65.0%</strong> of solid-tumor metastases progress with <strong>zero newly detected canonical lineage SNVs/indels or high-level focal CNAs</strong>—while the identical pipeline recovers canonical positive genetic resistance controls (<code>EGFR T790M/C797S</code>, <code>AR_AMP</code>, <code>CDKN2A_HOMDEL</code>).
+        </p>
+        <div id="long-bars"></div>
+      </div>
+      <div class="card">
+        <h2>Live 3-Axis Hysteresis Bifurcation Simulator</h2>
+        <p class="muted" style="font-size:0.86rem">
+          <code>dx/dt = a(G) + b&middot;M(t) + c&middot;x<sup>4</sup>/(1 + x<sup>4</sup>) &minus; x</code>. Exact saddle-node autonomy threshold: <strong>c<sub>auto</sub> = 1.7548</strong>. Drag feedback <code>c</code> below vs. above <code>1.755</code> to compare reversible dependence (HPV E6/E7, MCC, early <em>H. pylori</em>) against permanent epigenetic lock-in (PRC1 depletion / irreversible metaplasia).
+        </p>
+        <div class="controls">
+          <label style="font-size:0.86rem">Host feedback <strong>c = <span id="c-val" class="mono">1.40</span></strong>
+            <input type="range" id="c-slider" min="0.5" max="2.6" step="0.05" value="1.40" style="vertical-align:middle;margin-left:6px">
+          </label>
+          <label style="font-size:0.86rem">Post-eradication occult drive <strong>M<sub>post</sub> = <span id="mp-val" class="mono">0.00</span></strong>
+            <input type="range" id="mp-slider" min="0.0" max="1.0" step="0.05" value="0.00" style="vertical-align:middle;margin-left:6px">
+          </label>
+        </div>
+        <canvas id="hyst-canvas" width="700" height="270"></canvas>
+        <div id="hyst-verdict" class="callout emerald" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Longitudinal Cohort Details &amp; Built-In Positive Genetic Controls</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>cBioPortal Cohort</th><th>Transition</th><th>Clonal Pairs</th><th>0 New SNVs/Indels</th><th>0 New SNVs OR High-Level CNAs</th><th>Positive Genetic Controls Recovered</th></tr></thead>
+          <tbody id="long-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 22-TRAP CLINICAL FORENSICS -->
+  <section id="t4" class="panel">
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag genomic">TRAP #15 · MTBLS15258</span>
+        <h3 style="margin-top:8px">7 CRC "Metabolites" = IV Cefoxitin</h3>
+        <p class="muted" style="font-size:0.86rem">
+          A bracketed-cation <code>+H+</code> software bug collapses <strong>7 positive-mode MAF rows</strong> (including <code>"1-METHYLNICOTINAMIDE"</code> 138.0789, Propylthiouracil, Irilone; <code>r = 0.984&ndash;0.998</code>) into fragments of prophylactic surgical antibiotic <strong>Cefoxitin</strong>.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag state">TRAP #20 · UNIPROT / CPTAC-GC</span>
+        <h3 style="margin-top:8px">7/7 Oral <em>F. nucleatum</em> Lack UrdA</h3>
+        <p class="muted" style="font-size:0.86rem">
+          <strong>15/24 (62.5%)</strong> <em>Fusobacterium</em> "urocanate reductase" entries—and <strong>7/7 oral <em>F. nucleatum</em> complex</strong> (<code>Q8RH60</code>, <code>F7L3F6</code>)—are actually <strong>His373 FrdA</strong>. Tumor <code>ImP</code> (linked to ICB resistance in <em>Nature Medicine</em> 2026) operates via distributed <code>HAL &times; UrdA</code> (<code>CPTAC-GC B3 p = 0.000634</code>).
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag indet">3-TERM IDENTITY · PDC000615</span>
+        <h3 style="margin-top:8px">67.6% Bulk Phospho Hits Collapse</h3>
+        <p class="muted" style="font-size:0.86rem">
+          TMT ratio compression (slope <code>0.6027</code>) reproduces <strong>108%&ndash;119%</strong> of naive bulk reciprocity under homogeneous nulls, while <strong>25/37 (67.6%)</strong> tumor-enriched hits fail parent-protein consensus adjustment. Exact 3-term identity eliminates <code>18%&ndash;835%</code> Term-3 error to <code>&lt; 10<sup>-15</sup></code>.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>All 22 Quarantined Clinical Spectral, Sequence &amp; Repository Attribution Traps</h2>
+      <div class="controls" id="trap-filters">
+        <button class="pill active" data-cls="ALL">All 22 Traps</button>
+        <button class="pill" data-cls="I. Exact-Mass &amp; Drug">Class I: Exact-Mass &amp; Drug</button>
+        <button class="pill" data-cls="II. Isomers &amp; Chirality">Class II: Isomers &amp; Chirality</button>
+        <button class="pill" data-cls="III. Enzymology &amp; Host">Class III: Enzymology &amp; Host</button>
+        <button class="pill" data-cls="IV. Metadata &amp; Swaps">Class IV: Metadata &amp; Swaps</button>
+        <input type="search" id="trap-search" placeholder="Search trap (e.g. Cefoxitin, ImP, GSE275727, FrdA)...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Class</th><th>Trap Name</th><th>Public Archive</th><th>Verified Forensic Diagnostic</th></tr></thead>
+          <tbody id="trap-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Exact 3-Term Heterogeneous-Pool Cross-Ratio Decomposition (ST005089, ST002283 &amp; PDC000615 VCL Twins)</h3>
+      <p class="muted" style="font-size:0.86rem">
+        <code>&Omega;<sub>obs</sub> = E[&Omega;<sub>i</sub>](1 + Cov(r<sub>A</sub>,r<sub>B</sub>)/(E[r<sub>A</sub>]E[r<sub>B</sub>])) + Cov(&Omega;<sub>i</sub>, r<sub>A</sub>r<sub>B</sub>)/(E[r<sub>A</sub>]E[r<sub>B</sub>])</code> — Machine-precision residual (<code>&lt; 1.78&times;10<sup>-15</sup></code>) across all 30 audited cases; neglecting Term 3 causes up to <strong>834.7%</strong> relative error.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dataset</th><th>Subset</th><th>Case / Lipid / Peptide</th><th>Pools</th><th>&Omega;<sub>obs</sub></th><th>Term 1 (E[&Omega;])</th><th>Term 2 (Cov r)</th><th>Term 3 (Cov &Omega;&middot;r&sup2;)</th><th>2-Term Omission Error</th></tr></thead>
+          <tbody id="cr-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 3 FREE CC0 EXPERIMENTS, FIGURES & DOWNLOADS -->
+  <section id="t5" class="panel">
+    <div class="card">
+      <h2>Steal These 3 Pre-Validated Wet-Lab Experiments (CC0 &middot; Zero Authorship Required)</h2>
+      <div class="callout emerald">
+        <strong>Open Science Bounty for Postdocs, Fellows &amp; Translational Labs:</strong> 100% of the bioinformatics, raw-spectrum forensics, positive controls, and statistical audits are already complete and released under <strong>CC0 Public Domain</strong>. Take any of these 3 turnkey 2-week experiments, run them in your lab, and keep first and last authorship.
+      </div>
+      <div class="grid-3">
+        <div class="card" style="background:var(--surface2);margin:0">
+          <span class="tag state">EXPERIMENT 1 &middot; 2 WEEKS</span>
+          <h3 style="margin-top:8px">Distributed <code>HAL &times; UrdA</code> &rarr; <code>ImP</code> Isotope Trace</h3>
+          <p class="muted" style="font-size:0.86rem">
+            <strong>Direct link to <em>Nature Medicine</em> (June 2026) ICB resistance:</strong> Co-culture <code>HAL+</code> <em>F. nucleatum</em> (<code>Q8RDU4</code>, His352 FrdA) + authentic <code>Tyr373 UrdA+</code> partner (<em>P. micra</em> <code>A0A0B4S278</code> or <em>F. varium</em> <code>A0ABN5JJN8</code>) with <code>[<sup>13</sup>C<sub>6</sub>,<sup>15</sup>N<sub>3</sub>]-L-histidine</code> vs single-species controls. Quantify labeled <code>ImP</code> via CID30 <code>m/z 95/81</code> (separating <code>ImP</code> from host <code>1-MIAA</code>).
+          </p>
+        </div>
+        <div class="card" style="background:var(--surface2);margin:0">
+          <span class="tag pos">EXPERIMENT 2 &middot; 2 WEEKS</span>
+          <h3 style="margin-top:8px">HPLM Physiological-Medium 4-Way Collateral-Sensitivity Screen</h3>
+          <p class="muted" style="font-size:0.86rem">
+            <strong>Eliminates the 99.46% undialyzed-FBS DepMap confounder:</strong> Test the 3 Tier-1/2 growth+media-invariant trapdoors in physiological HPLM medium: (1) <code>NNMT</code>-high Gemcitabine-resistant lines &rarr; <strong>GPX4/ferroptosis hypersensitivity</strong>, (2) <code>KYNU</code>-high <code>NAMPTi</code>-resistant lines &rarr; <strong>DHODHi sensitivity</strong>, and (3) <code>IDO1</code>-high <code>NAMPTi</code>-resistant lines &rarr; <strong>Gemcitabine + GPX4 sensitivity</strong>.
+          </p>
+        </div>
+        <div class="card" style="background:var(--surface2);margin:0">
+          <span class="tag genomic">EXPERIMENT 3 &middot; 10 DIVISIONS</span>
+          <h3 style="margin-top:8px">Eq 4 Washed-Passage Dilution Test for Occult Persistence</h3>
+          <p class="muted" style="font-size:0.86rem">
+            <strong>Resolves hit-and-run vs occult intracellular persistence:</strong> Track foreign catalytic/antigenic activity across 5&ndash;10 washed divisions post-antibiotic cure in <em>Mycoplasma</em>-exposed EGFR-mutant NSCLC (<code>H1975</code>/<code>PC9</code>) or post-eradication gastric models against the exact passive dilution bound <code>2<sup>-n(1 + t<sub>d</sub>/t<sub>1/2</sub>)</sup></code> (<code>3.125%</code> at n=5; <code>0.0977%</code> at n=10).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Full Manuscripts, Monograph &amp; Verified Reproducibility Capsule</h2>
+      <div class="grid-2">
+        <div>
+          <ul style="padding-left:18px;margin:0">
+            <li><a href="https://github.com/r3l1c7/operational-sterility-oncology/blob/main/manuscripts/Wave1_NatureMethods_Operational_Sterility_Spectral_Forensics.md" target="_blank"><strong>Wave 1 (Spectral Forensics):</strong> Operational Sterility Across 12.99M Clinical Cancer Spectra (22 Traps)</a></li>
+            <li><a href="https://github.com/r3l1c7/operational-sterility-oncology/blob/main/manuscripts/Wave2_CancerDiscovery_Oncology_Phase_Boundary.md" target="_blank"><strong>Wave 2 (Systems Oncology):</strong> Two-Regime Predictive-Dominance Boundary &amp; 4-Way Collateral Sensitivity</a></li>
+            <li><a href="https://github.com/r3l1c7/operational-sterility-oncology/blob/main/manuscripts/Wave3_NatureGenetics_Microbial_Origins_and_Occult_Persistence.md" target="_blank"><strong>Wave 3 (Cancer Genetics):</strong> Microbial Origins of Somatic Drivers, Signature Mimicry &amp; Occult Persistence</a></li>
+            <li><a href="https://github.com/r3l1c7/operational-sterility-oncology/blob/main/manuscripts/Operational_Sterility_and_Cross_Kingdom_Oncology_v23.md" target="_blank"><strong>Master Monograph v23.0:</strong> Full 55,000-word synthesis (381 live-verified PMIDs)</a></li>
+          </ul>
+        </div>
+        <div>
+          <ul style="padding-left:18px;margin:0">
+            <li><a href="https://github.com/r3l1c7/operational-sterility-oncology/tree/main/reproducibility_capsule" target="_blank"><strong>Reproducibility Capsule:</strong> 48 public accessions, 31 MGF/USI spectra, Strike 18 TSVs, BioPython FASTA &amp; RDKit SMILES</a></li>
+            <li><a href="https://github.com/Okidoki9903/unsolved-science/pull/183" target="_blank"><strong>UnsolvedScience.org PR #183:</strong> 11 problem audits/reductions + 6 Graveyard dead ends (CI Green)</a></li>
+            <li><a href="https://github.com/r3l1c7/operational-sterility-oncology/tree/main/outreach" target="_blank"><strong>Open Curation &amp; Outreach Kit:</strong> UniProt Trap #20 ticket, PubPeer notes, and lab briefs</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Publication Figures (300-DPI &middot; Click Any Figure to Open Full Resolution)</h2>
+      <div class="grid-2" id="fig-gallery">
+        <div class="fig-card"><a href="figures/Figure_1_Oncology_Phase_Map.png" target="_blank"><img src="figures/Figure_1_Oncology_Phase_Map.png" alt="Figure 1: Oncology Phase Map" loading="lazy"></a><div class="cap"><strong>Figure 1.</strong> Positive-control-calibrated Two-Regime Predictive-Dominance Map across 44 endpoints (n = 1,303 cell lines).</div></div>
+        <div class="fig-card"><a href="figures/Figure_2_Three_Axis_Hysteresis_Bifurcation.png" target="_blank"><img src="figures/Figure_2_Three_Axis_Hysteresis_Bifurcation.png" alt="Figure 2: Three-Axis Hysteresis Bifurcation" loading="lazy"></a><div class="cap"><strong>Figure 2.</strong> Three-Axis Hysteresis Bifurcation separating reversible exogenous dependence, viral substitution (HPV/EBVaGC), and bistable autonomy.</div></div>
+        <div class="fig-card"><a href="figures/Figure_3_Fixed_Genome_vs_Drivers_and_Longitudinal.png" target="_blank"><img src="figures/Figure_3_Fixed_Genome_vs_Drivers_and_Longitudinal.png" alt="Figure 3: Longitudinal Driver-Gain Audit" loading="lazy"></a><div class="cap"><strong>Figure 3.</strong> Fixed-genome metastasis &amp; recurrence audit across 992 clonally verified patient pairs and GLASS glioma Channels A &amp; B.</div></div>
+        <div class="fig-card"><a href="figures/Figure_4_Operational_Sterility_and_Collateral_Sensitivity.png" target="_blank"><img src="figures/Figure_4_Operational_Sterility_and_Collateral_Sensitivity.png" alt="Figure 4: Operational Sterility & Collateral Sensitivity" loading="lazy"></a><div class="cap"><strong>Figure 4.</strong> Distributed HAL &times; UrdA cross-feeding, 22 clinical spectral traps, and the 4-way growth/media-invariant collateral-sensitivity matrix.</div></div>
+        <div class="fig-card"><a href="figures/Figure_5_Microbial_Origins_Provenance_Loss.png" target="_blank"><img src="figures/Figure_5_Microbial_Origins_Provenance_Loss.png" alt="Figure 5: Microbial Origins & Provenance Loss" loading="lazy"></a><div class="cap"><strong>Figure 5.</strong> Four coupled laws of provenance loss, TCGA clonal E/L timing, intact OGG1/MUTYH (100% / 97.65%), GSE140929, and GSE314455.</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Released under <strong>CC0 1.0 Public Domain / MIT</strong> by <strong>@r3l1c7</strong> &middot;
+    All statistics computed directly from public archives (NCI PDC, EBI MetaboLights, Metabolomics Workbench, Broad DepMap 24Q4, Sanger GDSC2, CTRPv2, TCGA PanCanAtlas, cBioPortal, NCBI GEO, UniProt).
+    Not medical advice; computational/forensic findings require prospective wet-lab and clinical validation.
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function() {
+  const D = window.ONCOLOGY_DATA;
+
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 't3') drawHysteresis();
+    });
+  });
+
+  // --- TAB 1: DOMINANCE CHART ---
+  let domCat = 'ALL';
+  let domQuery = '';
+  const domChart = document.getElementById('dom-chart');
+  const domDetail = document.getElementById('dom-detail');
+
+  function renderDom() {
+    const rows = D.dominance.filter(r =>
+      (domCat === 'ALL' || r.cat === domCat) &&
+      (!domQuery || r.id.toLowerCase().includes(domQuery) || r.cat.toLowerCase().includes(domQuery))
+    );
+    const maxAbs = 0.28;
+    domChart.innerHTML = rows.map(r => {
+      const pct = Math.min(48, (Math.abs(r.D) / maxAbs) * 48);
+      const isState = r.cls === 'State-Dominant';
+      const isGen = r.cls === 'Genomic-Dominant';
+      const color = isState ? '#22d3ee' : (isGen ? '#f43f5e' : '#64748b');
+      const left = r.D >= 0 ? '50%' : `${50 - pct}%`;
+      const tagCls = isState ? 'state' : (isGen ? 'genomic' : 'indet');
+      return `<div class="bar-row" data-id="${r.id}">
+        <div class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${r.id}">${r.id}</div>
+        <div class="bar-track"><div class="bar-zero"></div><div class="bar-fill" style="left:${left};width:${pct}%;background:${color}"></div></div>
+        <div class="mono" style="text-align:right;color:${color};font-weight:700">${r.D >= 0 ? '+' : ''}${r.D.toFixed(3)}</div>
+        <div class="col-tag"><span class="tag ${tagCls}">${r.cls}</span></div>
+      </div>`;
+    }).join('');
+
+    domChart.querySelectorAll('.bar-row').forEach(el => {
+      el.addEventListener('click', () => {
+        domChart.querySelectorAll('.bar-row').forEach(x => x.classList.remove('selected'));
+        el.classList.add('selected');
+        const r = D.dominance.find(x => x.id === el.dataset.id);
+        domDetail.style.display = 'block';
+        domDetail.innerHTML = `<strong>${r.id}</strong> (${r.cat.replace(/_/g,' ')}, n = ${r.n}) &mdash; ` +
+          `<strong>&#x1D49F; = ${r.D >= 0 ? '+' : ''}${r.D.toFixed(4)}</strong> [95% CI: ${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}] &middot; ` +
+          `R&sup2;(G+L) = <code>${r.r2_g.toFixed(4)}</code> &middot; R&sup2;(State+L) = <code>${r.r2_s.toFixed(4)}</code> &middot; ` +
+          `R&sup2;(G+S+L) = <code>${r.r2_gs.toFixed(4)}</code> &middot; Curated: <strong>${r.cls}</strong> &middot; vs G<sub>exp500</sub>: <strong>${r.cls500}</strong>`;
+      });
+    });
+  }
+  document.querySelectorAll('#dom-filters .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#dom-filters .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      domCat = p.dataset.cat;
+      renderDom();
+    });
+  });
+  document.getElementById('dom-search').addEventListener('input', e => {
+    domQuery = e.target.value.trim().toLowerCase();
+    renderDom();
+  });
+  renderDom();
+
+  // --- TAB 2: COLLATERAL SENSITIVITY ---
+  let colTier = 0;
+  let colGene = '';
+  let colQuery = '';
+  const colTbody = document.getElementById('col-tbody');
+  const colSummary = document.getElementById('col-summary');
+
+  function renderCol() {
+    const filtered = D.collateral.filter(r => {
+      if (colGene && r.gene !== colGene) return false;
+      if (colQuery && !r.gene.toLowerCase().includes(colQuery) && !r.drug.toLowerCase().includes(colQuery)) return false;
+      return true;
+    });
+    const getVal = r => colTier === 0 ? [r.r0, r.q0, r.n0] : (colTier === 1 ? [r.r1, r.q1, r.n0] : [r.r2, r.q2, r.n2]);
+    filtered.sort((a, b) => Math.abs(getVal(b)[0]) - Math.abs(getVal(a)[0]));
+    const nSig = filtered.filter(r => getVal(r)[1] < 0.05).length;
+    colSummary.innerHTML = `Showing <strong>${filtered.length}</strong> pairs &middot; <strong>${nSig}</strong> pass BH-FDR &lt; 0.05 at Tier ${colTier} ` +
+      `(showing top 80 by |&rho;|; filter by gene or drug to inspect any pair).`;
+
+    colTbody.innerHTML = filtered.slice(0, 80).map(r => {
+      const [rho, q, n] = getVal(r);
+      const sig = q < 0.05;
+      const color = rho > 0 ? '#fda4af' : '#67e8f9';
+      const dir = rho > 0 ? 'Resistance (+)' : 'Sensitivity (&minus;)';
+      const stable = (r.q0 < 0.05 && r.q1 < 0.05 && r.p2 < 0.05) ? '<span class="tag pos">Tier-1/2 Invariant</span>' :
+                     (r.q0 < 0.05 && !(r.q1 < 0.05 && r.p2 < 0.05)) ? '<span class="tag genomic">Attenuates T1/2</span>' :
+                     (sig ? '<span class="tag state">FDR &lt; 0.05</span>' : '<span class="tag indet">Null</span>');
+      return `<tr>
+        <td class="mono"><strong>${r.gene}</strong></td>
+        <td class="mono">${r.drug}</td>
+        <td class="mono">${n}</td>
+        <td class="mono" style="color:${color};font-weight:700">${rho >= 0 ? '+' : ''}${rho.toFixed(4)}</td>
+        <td class="mono">${q < 0.0001 ? '&lt;0.0001' : q.toFixed(4)}</td>
+        <td>${dir} &nbsp; ${stable}</td>
+      </tr>`;
+    }).join('');
+  }
+  document.querySelectorAll('[data-tier]').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('[data-tier]').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      colTier = parseInt(p.dataset.tier, 10);
+      renderCol();
+    });
+  });
+  document.querySelectorAll('#gene-chips .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#gene-chips .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      colGene = p.dataset.gene;
+      renderCol();
+    });
+  });
+  document.getElementById('col-search').addEventListener('input', e => {
+    colQuery = e.target.value.trim().toLowerCase();
+    renderCol();
+  });
+  renderCol();
+
+  // --- TAB 3: LONGITUDINAL + HYSTERESIS SIMULATOR ---
+  document.getElementById('long-bars').innerHTML = D.longitudinal.map(c => `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px">
+        <span><strong>${c.label}</strong> <span class="muted mono">(${c.cohort}, n=${c.pairs})</span></span>
+        <span class="mono" style="color:#22d3ee;font-weight:700">${c.zero_all_pct.toFixed(1)}% zero new drivers</span>
+      </div>
+      <div class="bar-track" style="height:16px">
+        <div class="bar-fill" style="left:0;width:${c.zero_all_pct}%;background:linear-gradient(90deg,#22d3ee,#10b981)"></div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('long-tbody').innerHTML = D.longitudinal.map(c => `
+    <tr>
+      <td class="mono"><strong>${c.cohort}</strong></td>
+      <td>${c.label}</td>
+      <td class="mono">${c.pairs}</td>
+      <td class="mono">${c.zero_snv_pct.toFixed(1)}%</td>
+      <td class="mono" style="color:#22d3ee;font-weight:700">${c.zero_all_pct.toFixed(1)}%</td>
+      <td style="font-size:0.82rem">${c.pos_ctrl}</td>
+    </tr>
+  `).join('');
+
+  const cSlider = document.getElementById('c-slider');
+  const mpSlider = document.getElementById('mp-slider');
+  const cVal = document.getElementById('c-val');
+  const mpVal = document.getElementById('mp-val');
+  const hystVerdict = document.getElementById('hyst-verdict');
+
+  function drawHysteresis() {
+    const c = parseFloat(cSlider.value);
+    const mp = parseFloat(mpSlider.value);
+    cVal.textContent = c.toFixed(2);
+    mpVal.textContent = mp.toFixed(2);
+
+    const canvas = document.getElementById('hyst-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const dt = 0.02, T1 = 20, T2 = 60, Ttot = T1 + T2;
+    let x = 0;
+    const pts = [];
+    for (let t = 0; t <= Ttot; t += dt) {
+      const M = t <= T1 ? 2.0 : mp;
+      pts.push([t, x]);
+      const dx = M + c * Math.pow(x, 4) / (1 + Math.pow(x, 4)) - x;
+      x = Math.max(0, x + dt * dx);
+    }
+    const xFinal = x;
+    const maxY = Math.max(3.6, ...pts.map(p => p[1]) ) * 1.08;
+    const pad = { l: 48, r: 18, t: 22, b: 34 };
+    const sx = t => pad.l + (t / Ttot) * (W - pad.l - pad.r);
+    const sy = y => H - pad.b - (y / maxY) * (H - pad.t - pad.b);
+
+    // Phase shading
+    ctx.fillStyle = 'rgba(244,63,94,0.08)';
+    ctx.fillRect(pad.l, pad.t, sx(T1) - pad.l, H - pad.t - pad.b);
+    ctx.fillStyle = 'rgba(34,211,238,0.05)';
+    ctx.fillRect(sx(T1), pad.t, W - pad.r - sx(T1), H - pad.t - pad.b);
+
+    // Axes
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H - pad.b); ctx.lineTo(W - pad.r, H - pad.b); ctx.stroke();
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = '#f59e0b';
+    ctx.beginPath(); ctx.moveTo(sx(T1), pad.t); ctx.lineTo(sx(T1), H - pad.b); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Labels
+    ctx.fillStyle = '#9aa8cc'; ctx.font = '12px ui-monospace, monospace';
+    ctx.fillText('Trigger ON (M=2.0)', pad.l + 8, pad.t + 16);
+    ctx.fillText(`Trigger Eradicated (M=${mp.toFixed(2)})`, sx(T1) + 10, pad.t + 16);
+    ctx.fillText('Time', W / 2 - 15, H - 8);
+    ctx.fillText('x(t)', 8, pad.t + 12);
+
+    // Trajectory
+    const locked = xFinal > 0.5;
+    ctx.strokeStyle = locked ? '#f43f5e' : '#10b981';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    pts.forEach((p, i) => {
+      if (i === 0) ctx.moveTo(sx(p[0]), sy(p[1]));
+      else ctx.lineTo(sx(p[0]), sy(p[1]));
+    });
+    ctx.stroke();
+
+    const cAuto = 1.754765;
+    if (c < cAuto && mp === 0) {
+      hystVerdict.className = 'callout emerald';
+      hystVerdict.innerHTML = `<strong>Reversible Exogenous Dependence (c &lt; c<sub>auto</sub>):</strong> Removing the trigger collapses malignant state to <code>x = ${xFinal.toFixed(4)}</code> (mirrors HPV E6/E7 repression in HeLa, MCC, <em>Theileria</em>, and early <em>H. pylori</em> MALT lymphoma).`;
+    } else if (c < cAuto && mp > 0 && xFinal > 0.5) {
+      hystVerdict.className = 'callout';
+      hystVerdict.innerHTML = `<strong>Occult Persistence Mimicking Lock-In (c &lt; c<sub>auto</sub>, M<sub>post</sub> = ${mp.toFixed(2)}):</strong> Sub-critical tissue stays elevated at <code>x = ${xFinal.toFixed(3)}</code> solely due to residual intracellular drive (e.g., <em>H. pylori</em> VacA&ndash;TRPML1 vacuoles surviving therapy in 71% of hosts).`;
+    } else if (c >= cAuto) {
+      hystVerdict.className = 'callout rose';
+      hystVerdict.innerHTML = `<strong>Irreversible Bistable Epigenetic Lock-In (c &ge; c<sub>auto</sub> = 1.755):</strong> Even at <code>M<sub>post</sub> = 0</code>, host self-reinforcing feedback sustains <code>x = ${xFinal.toFixed(3)}</code> permanently (mirrors transient Polycomb PRC1 depletion and locked-in gastric metaplasia).`;
+    } else {
+      hystVerdict.className = 'callout cyan';
+      hystVerdict.innerHTML = `<strong>Partial Decay:</strong> Final attractor state <code>x = ${xFinal.toFixed(3)}</code> under residual drive <code>M<sub>post</sub> = ${mp.toFixed(2)}</code>.`;
+    }
+  }
+  cSlider.addEventListener('input', drawHysteresis);
+  mpSlider.addEventListener('input', drawHysteresis);
+
+  // --- TAB 4: 22 TRAPS & CROSS-RATIO ---
+  let trapCls = 'ALL';
+  let trapQuery = '';
+  const trapTbody = document.getElementById('trap-tbody');
+  function renderTraps() {
+    const rows = D.traps.filter(t =>
+      (trapCls === 'ALL' || t.cls === trapCls) &&
+      (!trapQuery || (t.name + ' ' + t.archive + ' ' + t.detail).toLowerCase().includes(trapQuery))
+    );
+    trapTbody.innerHTML = rows.map(t => `
+      <tr>
+        <td class="mono"><strong>#${t.id}</strong></td>
+        <td><span class="tag indet">${t.cls}</span></td>
+        <td><strong>${t.name}</strong></td>
+        <td class="mono" style="font-size:0.8rem">${t.archive}</td>
+        <td style="font-size:0.84rem">${t.detail}</td>
+      </tr>
+    `).join('');
+  }
+  document.querySelectorAll('#trap-filters .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#trap-filters .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      trapCls = p.dataset.cls;
+      renderTraps();
+    });
+  });
+  document.getElementById('trap-search').addEventListener('input', e => {
+    trapQuery = e.target.value.trim().toLowerCase();
+    renderTraps();
+  });
+  renderTraps();
+
+  document.getElementById('cr-tbody').innerHTML = D.crossratio.map(r => `
+    <tr>
+      <td class="mono"><strong>${r.ds}</strong></td>
+      <td style="font-size:0.8rem">${r.sub}</td>
+      <td class="mono">${r.case}</td>
+      <td class="mono">${r.n}</td>
+      <td class="mono">${r.obs.toFixed(4)}</td>
+      <td class="mono">${r.t1.toFixed(4)}</td>
+      <td class="mono">${r.t2 >= 0 ? '+' : ''}${r.t2.toFixed(4)}</td>
+      <td class="mono" style="color:${Math.abs(r.t3) > 0.01 ? '#f59e0b' : '#9aa8cc'}">${r.t3 >= 0 ? '+' : ''}${r.t3.toFixed(4)}</td>
+      <td class="mono" style="color:${r.err_pct > 50 ? '#f43f5e' : '#e8eefc'};font-weight:700">${r.err_pct.toFixed(1)}%</td>
+    </tr>
+  `).join('');
+})();
+</script>
+</body>
+</html>

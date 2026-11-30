@@ -1,0 +1,11 @@
+# Reproducible Python environment for the Operational Sterility & Cross-Kingdom Oncology capsule
+# Verified on Python 3.10.11 (Windows / Linux compatible)
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.3
+statsmodels==0.15.0
+scikit-learn==1.6.1
+requests==2.32.5
+matplotlib==3.10.0
+pyteomics==5.0.1
+lxml==5.3.0

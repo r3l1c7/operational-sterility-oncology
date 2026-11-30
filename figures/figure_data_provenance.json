@@ -1,0 +1,1315 @@
+{
+  "meta": {
+    "script": "figures/build_all_figures.py",
+    "cosine_similarity_used": false,
+    "palette": "Okabe-Ito / Nature colorblind-safe",
+    "font": "DejaVu Sans + mathtext (zero missing glyphs)",
+    "dpi": 300,
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ]
+  },
+  "Figure_1": {
+    "panel_A_points_count": 44,
+    "panel_A_excluded_extreme_negative_outlier": [
+      {
+        "id": "GDSC2_Savolitinib_MET_AUC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 558,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": -0.8464,
+        "R2_G_full_plus_Lineage": -0.6984,
+        "R2_State_alone": -0.1498,
+        "Delta_R2": -0.0338,
+        "p_NB": 0.82721,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.GDSC2_Savolitinib_MET_AUC.state_models.B_plus_EMT"
+      }
+    ],
+    "panel_A_points": [
+      {
+        "id": "CRISPR_BRAF",
+        "category": "Positive_Genetic_Control",
+        "n": 883,
+        "state_block": "AllState",
+        "R2_G_full": 0.5362,
+        "R2_G_full_plus_Lineage": 0.5543,
+        "R2_State_alone": 0.3128,
+        "Delta_R2": 0.0007,
+        "p_NB": 0.96102,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_BRAF.state_models.AllState"
+      },
+      {
+        "id": "PRISM24_VEMURAFENIB",
+        "category": "Positive_Genetic_Control",
+        "n": 443,
+        "state_block": "AllState",
+        "R2_G_full": 0.132,
+        "R2_G_full_plus_Lineage": 0.1961,
+        "R2_State_alone": 0.0781,
+        "Delta_R2": -0.0321,
+        "p_NB": 0.06681,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_VEMURAFENIB.state_models.AllState"
+      },
+      {
+        "id": "GDSC2_Dabrafenib_AUC",
+        "category": "Positive_Genetic_Control",
+        "n": 557,
+        "state_block": "AllState",
+        "R2_G_full": 0.2873,
+        "R2_G_full_plus_Lineage": 0.3506,
+        "R2_State_alone": 0.2283,
+        "Delta_R2": 0.0146,
+        "p_NB": 0.65415,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.GDSC2_Dabrafenib_AUC.state_models.AllState"
+      },
+      {
+        "id": "CRISPR_KRAS",
+        "category": "Positive_Genetic_Control",
+        "n": 883,
+        "state_block": "AllState",
+        "R2_G_full": 0.5546,
+        "R2_G_full_plus_Lineage": 0.557,
+        "R2_State_alone": 0.2203,
+        "Delta_R2": -0.01,
+        "p_NB": 0.43073,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_KRAS.state_models.AllState"
+      },
+      {
+        "id": "CRISPR_PIK3CA",
+        "category": "Positive_Genetic_Control",
+        "n": 883,
+        "state_block": "AllState",
+        "R2_G_full": 0.2453,
+        "R2_G_full_plus_Lineage": 0.2674,
+        "R2_State_alone": 0.1137,
+        "Delta_R2": 0.0097,
+        "p_NB": 0.46637,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_PIK3CA.state_models.AllState"
+      },
+      {
+        "id": "PRISM24_ALPELISIB",
+        "category": "Positive_Genetic_Control",
+        "n": 443,
+        "state_block": "AllState",
+        "R2_G_full": 0.0796,
+        "R2_G_full_plus_Lineage": 0.0899,
+        "R2_State_alone": 0.071,
+        "Delta_R2": 0.023,
+        "p_NB": 0.33007,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_ALPELISIB.state_models.AllState"
+      },
+      {
+        "id": "CRISPR_ERBB2",
+        "category": "Positive_Genetic_Control",
+        "n": 883,
+        "state_block": "AllState",
+        "R2_G_full": 0.1789,
+        "R2_G_full_plus_Lineage": 0.1914,
+        "R2_State_alone": 0.1339,
+        "Delta_R2": 0.0178,
+        "p_NB": 0.30295,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_ERBB2.state_models.AllState"
+      },
+      {
+        "id": "GDSC2_Lapatinib_AUC",
+        "category": "Positive_Genetic_Control",
+        "n": 563,
+        "state_block": "AllState",
+        "R2_G_full": 0.1792,
+        "R2_G_full_plus_Lineage": 0.2204,
+        "R2_State_alone": 0.1129,
+        "Delta_R2": 0.0024,
+        "p_NB": 0.92286,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.GDSC2_Lapatinib_AUC.state_models.AllState"
+      },
+      {
+        "id": "GDSC2_Afatinib_AUC",
+        "category": "Positive_Genetic_Control",
+        "n": 563,
+        "state_block": "AllState",
+        "R2_G_full": 0.119,
+        "R2_G_full_plus_Lineage": 0.1317,
+        "R2_State_alone": 0.0922,
+        "Delta_R2": 0.0198,
+        "p_NB": 0.39539,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.GDSC2_Afatinib_AUC.state_models.AllState"
+      },
+      {
+        "id": "CRISPR_NAMPT",
+        "category": "NAD_NAMPT_Axis",
+        "n": 883,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": 0.0891,
+        "R2_G_full_plus_Lineage": 0.2589,
+        "R2_State_alone": 0.2275,
+        "Delta_R2": 0.0239,
+        "p_NB": 0.04084,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_NAMPT.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "PRISM24_FK866_LFC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 438,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": 0.0187,
+        "R2_G_full_plus_Lineage": 0.015,
+        "R2_State_alone": -0.006,
+        "Delta_R2": 0.002,
+        "p_NB": 0.79731,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_FK866_LFC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "PRISM19_FK866_AUC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 379,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": -0.0027,
+        "R2_G_full_plus_Lineage": 0.0027,
+        "R2_State_alone": 0.1071,
+        "Delta_R2": 0.0608,
+        "p_NB": 0.00096,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM19_FK866_AUC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "GDSC2_Daporinad_FK866_AUC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 326,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": 0.102,
+        "R2_G_full_plus_Lineage": 0.1421,
+        "R2_State_alone": 0.251,
+        "Delta_R2": 0.0665,
+        "p_NB": 6e-05,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.GDSC2_Daporinad_FK866_AUC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "PRISM24_GMX1778_LFC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 375,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": -0.0082,
+        "R2_G_full_plus_Lineage": -0.0053,
+        "R2_State_alone": 0.0075,
+        "Delta_R2": 0.0089,
+        "p_NB": 0.16254,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_GMX1778_LFC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "PRISM24_KPT9274_LFC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 706,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": 0.0619,
+        "R2_G_full_plus_Lineage": 0.085,
+        "R2_State_alone": 0.1103,
+        "Delta_R2": 0.0528,
+        "p_NB": 0.00016,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_KPT9274_LFC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "PRISM24_STF118804_LFC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 438,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": 0.0074,
+        "R2_G_full_plus_Lineage": 0.0061,
+        "R2_State_alone": -0.0055,
+        "Delta_R2": 0.0028,
+        "p_NB": 0.6787,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_STF118804_LFC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "PRISM24_GPP78_LFC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 375,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": 0.0012,
+        "R2_G_full_plus_Lineage": 0.0213,
+        "R2_State_alone": 0.0506,
+        "Delta_R2": 0.0203,
+        "p_NB": 0.10303,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_GPP78_LFC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "CRISPR_GPX4",
+        "category": "Ferroptosis_Redox_Axis",
+        "n": 883,
+        "state_block": "Ferro_plus_EMT",
+        "R2_G_full": 0.1161,
+        "R2_G_full_plus_Lineage": 0.1635,
+        "R2_State_alone": 0.224,
+        "Delta_R2": 0.0638,
+        "p_NB": 0.00022,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_GPX4.state_models.Ferro_plus_EMT"
+      },
+      {
+        "id": "PRISM24_ERASTIN_LFC",
+        "category": "Ferroptosis_Redox_Axis",
+        "n": 441,
+        "state_block": "Ferro_plus_EMT",
+        "R2_G_full": 0.0124,
+        "R2_G_full_plus_Lineage": 0.015,
+        "R2_State_alone": 0.1136,
+        "Delta_R2": 0.0601,
+        "p_NB": 0.01602,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_ERASTIN_LFC.state_models.Ferro_plus_EMT"
+      },
+      {
+        "id": "PRISM19_ERASTIN_AUC",
+        "category": "Ferroptosis_Redox_Axis",
+        "n": 314,
+        "state_block": "Ferro_plus_EMT",
+        "R2_G_full": -0.0158,
+        "R2_G_full_plus_Lineage": -0.0167,
+        "R2_State_alone": 0.0706,
+        "Delta_R2": 0.0452,
+        "p_NB": 0.02693,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM19_ERASTIN_AUC.state_models.Ferro_plus_EMT"
+      },
+      {
+        "id": "PRISM24_BSO_LFC",
+        "category": "Ferroptosis_Redox_Axis",
+        "n": 439,
+        "state_block": "Ferro_8gene_noGPX4",
+        "R2_G_full": -0.0048,
+        "R2_G_full_plus_Lineage": -0.0089,
+        "R2_State_alone": -0.0051,
+        "Delta_R2": -0.0036,
+        "p_NB": 0.5279,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_BSO_LFC.state_models.Ferro_8gene_noGPX4"
+      },
+      {
+        "id": "CRISPR_MET",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 883,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": -0.0083,
+        "R2_G_full_plus_Lineage": 0.0089,
+        "R2_State_alone": 0.018,
+        "Delta_R2": 0.0114,
+        "p_NB": 0.07176,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_MET.state_models.B_plus_EMT"
+      },
+      {
+        "id": "CRISPR_YAP1",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 883,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": 0.0564,
+        "R2_G_full_plus_Lineage": 0.0962,
+        "R2_State_alone": 0.1588,
+        "Delta_R2": 0.0577,
+        "p_NB": 0.00019,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_YAP1.state_models.B_plus_EMT"
+      },
+      {
+        "id": "CRISPR_TEAD1",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 883,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": 0.0794,
+        "R2_G_full_plus_Lineage": 0.139,
+        "R2_State_alone": 0.1917,
+        "Delta_R2": 0.0607,
+        "p_NB": 5e-05,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_TEAD1.state_models.B_plus_EMT"
+      },
+      {
+        "id": "CRISPR_KCNQ1",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 883,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": -0.003,
+        "R2_G_full_plus_Lineage": -0.0025,
+        "R2_State_alone": 0.0046,
+        "Delta_R2": 0.0041,
+        "p_NB": 0.12739,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_KCNQ1.state_models.B_plus_EMT"
+      },
+      {
+        "id": "CRISPR_SLC4A2",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 883,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": -0.0049,
+        "R2_G_full_plus_Lineage": -0.0097,
+        "R2_State_alone": -0.0048,
+        "Delta_R2": 0.0032,
+        "p_NB": 0.31197,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CRISPR_SLC4A2.state_models.B_plus_EMT"
+      },
+      {
+        "id": "GDSC2_5FU_AUC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 564,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": 0.0606,
+        "R2_G_full_plus_Lineage": 0.0902,
+        "R2_State_alone": 0.1181,
+        "Delta_R2": 0.0332,
+        "p_NB": 0.02119,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.GDSC2_5FU_AUC.state_models.B_plus_EMT"
+      },
+      {
+        "id": "GDSC2_Oxaliplatin_AUC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 563,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": 0.1707,
+        "R2_G_full_plus_Lineage": 0.2124,
+        "R2_State_alone": 0.2429,
+        "Delta_R2": 0.0383,
+        "p_NB": 0.00893,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.GDSC2_Oxaliplatin_AUC.state_models.B_plus_EMT"
+      },
+      {
+        "id": "PRISM24_5FU_LFC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 421,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": -0.001,
+        "R2_G_full_plus_Lineage": 0.0005,
+        "R2_State_alone": -0.0136,
+        "Delta_R2": 0.0065,
+        "p_NB": 0.73856,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_5FU_LFC.state_models.B_plus_EMT"
+      },
+      {
+        "id": "PRISM24_OXALIPLATIN_LFC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 413,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": 0.0264,
+        "R2_G_full_plus_Lineage": 0.0209,
+        "R2_State_alone": 0.0021,
+        "Delta_R2": 0.0019,
+        "p_NB": 0.91442,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_OXALIPLATIN_LFC.state_models.B_plus_EMT"
+      },
+      {
+        "id": "CTRPv2_RSL3_AUC",
+        "category": "Ferroptosis_Redox_Axis",
+        "n": 620,
+        "state_block": "Ferro_plus_EMT",
+        "R2_G_full": 0.081,
+        "R2_G_full_plus_Lineage": 0.1468,
+        "R2_State_alone": 0.277,
+        "Delta_R2": 0.1025,
+        "p_NB": 0.0,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_RSL3_AUC.state_models.Ferro_plus_EMT"
+      },
+      {
+        "id": "CTRPv2_ML210_AUC",
+        "category": "Ferroptosis_Redox_Axis",
+        "n": 594,
+        "state_block": "Ferro_plus_EMT",
+        "R2_G_full": 0.1345,
+        "R2_G_full_plus_Lineage": 0.205,
+        "R2_State_alone": 0.329,
+        "Delta_R2": 0.1044,
+        "p_NB": 0.0,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_ML210_AUC.state_models.Ferro_plus_EMT"
+      },
+      {
+        "id": "CTRPv2_ML162_AUC",
+        "category": "Ferroptosis_Redox_Axis",
+        "n": 612,
+        "state_block": "Ferro_plus_EMT",
+        "R2_G_full": 0.0884,
+        "R2_G_full_plus_Lineage": 0.1449,
+        "R2_State_alone": 0.2684,
+        "Delta_R2": 0.1045,
+        "p_NB": 5e-05,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_ML162_AUC.state_models.Ferro_plus_EMT"
+      },
+      {
+        "id": "CTRPv2_ERASTIN_AUC",
+        "category": "Ferroptosis_Redox_Axis",
+        "n": 598,
+        "state_block": "Ferro_plus_EMT",
+        "R2_G_full": 0.043,
+        "R2_G_full_plus_Lineage": 0.0793,
+        "R2_State_alone": 0.1697,
+        "Delta_R2": 0.069,
+        "p_NB": 0.00017,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_ERASTIN_AUC.state_models.Ferro_plus_EMT"
+      },
+      {
+        "id": "CTRPv2_STF31_AUC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 583,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": 0.0879,
+        "R2_G_full_plus_Lineage": 0.1176,
+        "R2_State_alone": 0.2032,
+        "Delta_R2": 0.0598,
+        "p_NB": 1e-05,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_STF31_AUC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "PRISM24_STF31_LFC",
+        "category": "NAD_NAMPT_Axis",
+        "n": 375,
+        "state_block": "NAD_salvage_noNAMPT",
+        "R2_G_full": 0.0569,
+        "R2_G_full_plus_Lineage": 0.0529,
+        "R2_State_alone": 0.1155,
+        "Delta_R2": 0.0625,
+        "p_NB": 0.00156,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.PRISM24_STF31_LFC.state_models.NAD_salvage_noNAMPT"
+      },
+      {
+        "id": "CTRPv2_VEMURAFENIB_AUC",
+        "category": "Positive_Genetic_Control",
+        "n": 592,
+        "state_block": "AllState",
+        "R2_G_full": 0.0365,
+        "R2_G_full_plus_Lineage": 0.0642,
+        "R2_State_alone": 0.076,
+        "Delta_R2": 0.0149,
+        "p_NB": 0.22683,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_VEMURAFENIB_AUC.state_models.AllState"
+      },
+      {
+        "id": "CTRPv2_LAPATINIB_AUC",
+        "category": "Positive_Genetic_Control",
+        "n": 547,
+        "state_block": "AllState",
+        "R2_G_full": 0.0644,
+        "R2_G_full_plus_Lineage": 0.0932,
+        "R2_State_alone": 0.1973,
+        "Delta_R2": 0.087,
+        "p_NB": 1e-05,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_LAPATINIB_AUC.state_models.AllState"
+      },
+      {
+        "id": "CTRPv2_AFATINIB_AUC",
+        "category": "Positive_Genetic_Control",
+        "n": 534,
+        "state_block": "AllState",
+        "R2_G_full": 0.1079,
+        "R2_G_full_plus_Lineage": 0.1557,
+        "R2_State_alone": 0.2049,
+        "Delta_R2": 0.0756,
+        "p_NB": 0.00596,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_AFATINIB_AUC.state_models.AllState"
+      },
+      {
+        "id": "CTRPv2_ALPELISIB_AUC",
+        "category": "Positive_Genetic_Control",
+        "n": 426,
+        "state_block": "AllState",
+        "R2_G_full": 0.0048,
+        "R2_G_full_plus_Lineage": 0.0425,
+        "R2_State_alone": 0.033,
+        "Delta_R2": 0.0112,
+        "p_NB": 0.32106,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_ALPELISIB_AUC.state_models.AllState"
+      },
+      {
+        "id": "CTRPv2_5FU_AUC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 593,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": 0.087,
+        "R2_G_full_plus_Lineage": 0.1288,
+        "R2_State_alone": 0.1465,
+        "Delta_R2": 0.0357,
+        "p_NB": 0.00905,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_5FU_AUC.state_models.B_plus_EMT"
+      },
+      {
+        "id": "CTRPv2_OXALIPLATIN_AUC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 585,
+        "state_block": "B_plus_EMT",
+        "R2_G_full": 0.1505,
+        "R2_G_full_plus_Lineage": 0.2173,
+        "R2_State_alone": 0.2641,
+        "Delta_R2": 0.0437,
+        "p_NB": 0.00785,
+        "source": "strikes/strike8_functional_fixedG/strike8a_depmap_results.json :: pan_cancer.CTRPv2_OXALIPLATIN_AUC.state_models.B_plus_EMT"
+      },
+      {
+        "id": "CTRP_GEMCITABINE_AUC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 555,
+        "state_block": "Gem_plus_NAD_Redox_EMT",
+        "R2_G_full": 0.1584,
+        "R2_G_full_plus_Lineage": 0.2329,
+        "R2_State_alone": 0.3419,
+        "Delta_R2": 0.0904,
+        "p_NB": 0.0001768,
+        "source": "strikes/strike12_final_unifiers/strike12a_gemcitabine_gxm.json :: partA_gemcitabine_and_4way_collateral_map.gemcitabine_cv_pancancer.CTRP_GEMCITABINE_AUC.blocks.Gem_plus_NAD_Redox_EMT"
+      },
+      {
+        "id": "GDSC2_GEMCITABINE_AUC",
+        "category": "Bioelectric_Signaling_Chemo",
+        "n": 562,
+        "state_block": "Gem_plus_NAD_Redox_EMT",
+        "R2_G_full": 0.1675,
+        "R2_G_full_plus_Lineage": 0.2084,
+        "R2_State_alone": 0.2402,
+        "Delta_R2": 0.0525,
+        "p_NB": 0.001365,
+        "source": "strikes/strike12_final_unifiers/strike12a_gemcitabine_gxm.json :: partA_gemcitabine_and_4way_collateral_map.gemcitabine_cv_pancancer.GDSC2_GEMCITABINE_AUC.blocks.Gem_plus_NAD_Redox_EMT"
+      }
+    ],
+    "panel_A_strike18b_symmetric_dominance_and_media": {
+      "source": "strikes/strike18_v23_resolution/strike18b_growth_dominance_rossiter.json",
+      "delta_margin": 0.02,
+      "summary_classification_counts_44_endpoints": {
+        "curated_S_vs_G_full": {
+          "Genomic-Dominant": 3,
+          "Indeterminate": 25,
+          "State-Dominant": 14,
+          "Equivalent-Null (Low Signal)": 2
+        },
+        "WT_Ridge_vs_G_full": {
+          "Genomic-Dominant": 2,
+          "Indeterminate": 19,
+          "State-Dominant": 23
+        },
+        "curated_S_vs_G_expanded_500": {
+          "Genomic-Dominant": 3,
+          "Indeterminate": 20,
+          "State-Dominant": 19,
+          "Equivalent-Null (Low Signal)": 2
+        },
+        "curated_S_vs_G_expanded_6566": {
+          "State-Dominant": 20,
+          "Indeterminate": 22,
+          "Equivalent-Null (Low Signal)": 2
+        },
+        "WT_Ridge_vs_G_expanded_500": {
+          "Indeterminate": 16,
+          "Genomic-Dominant": 1,
+          "State-Dominant": 26,
+          "Equivalent-Null (Low Signal)": 1
+        },
+        "WT_Ridge_vs_G_expanded_6566": {
+          "State-Dominant": 31,
+          "Indeterminate": 12,
+          "Equivalent-Null (Low Signal)": 1
+        }
+      },
+      "rpmi_vs_dmem_crispr_nampt_lineage_controlled": {
+        "all_common_base_n_RPMI": 471,
+        "all_common_base_n_DMEM": 155,
+        "all_unadj_med_RPMI": -0.3664,
+        "all_unadj_med_DMEM": -0.1978,
+        "all_unadj_mwu_p": 2.32e-14,
+        "all_lineage_adj_partial_rho": -0.0832,
+        "all_lineage_adj_p": 0.0374,
+        "all_lineage_plus_growth_adj_partial_rho": -0.0793,
+        "all_lineage_plus_growth_adj_p": 0.0474,
+        "solid_only_excl_heme_n_RPMI": 379,
+        "solid_only_excl_heme_n_DMEM": 155,
+        "solid_only_med_RPMI": -0.2992,
+        "solid_only_med_DMEM": -0.1978,
+        "solid_only_unadj_mwu_p": 8.3e-08,
+        "solid_only_lineage_adj_partial_rho": -0.1311,
+        "solid_only_lineage_adj_p": 0.0024
+      }
+    },
+    "panel_B_regime3_anchors": {
+      "HPV_HNSC": {
+        "source": "strikes/strike14_v19_resolution/strike14b_part2_hnsc_factorial.json",
+        "n_trimodal": 487,
+        "hpv_pos_TP53_CDKN2A_WT_pct": 90.3,
+        "hpv_pos_WT_n": 65,
+        "hpv_pos_total": 72,
+        "hpv_neg_WT_pct": 8.4,
+        "hpv_pos_WT_RB1_E2F_mean": 1.556,
+        "hpv_neg_Alt_RB1_E2F_mean": -0.218
+      },
+      "EBVaGC_CPTAC": {
+        "source": "strikes/strike14_v19_resolution/strike14a_part2_cptac_ebv.json",
+        "EBV_TP53_mut_pct": 7.7,
+        "EBV_TP53_mut_n": 1,
+        "EBV_n": 13,
+        "CIN_TP53_mut_pct": 83.6,
+        "nonEBV_TP53_mut_pct": 56.2,
+        "fisher_p_vs_CIN": 4.468845852274685e-07
+      },
+      "PncA_x_NAPRT": {
+        "source": "strikes/strike16_v21_resolution/strike16c_part2_stats_fixes.json :: part2B_direct_joint_interaction_difference_test.models.B3_Plus_16_EcoTyper_CellStates",
+        "n": 146,
+        "beta_pncA": 0.3043,
+        "beta_Hpylori": -0.0347,
+        "delta_beta_int": 0.339,
+        "p_hc3": 0.01564,
+        "boot_95CI": [
+          0.0459,
+          0.6539
+        ]
+      },
+      "HAL_x_UrdA": {
+        "source": "strikes/strike16_v21_resolution/strike16a_part2_crossfeeding_models.json",
+        "ImP_over_His_B3_beta_int": 0.2931,
+        "ImP_over_His_B3_p_hc3": 0.0006335,
+        "PDC000621_n13_Pk2_ImP_rho": 0.8088,
+        "PDC000621_n13_Pk2_ImP_p": 0.0008147
+      }
+    }
+  },
+  "Figure_2": {
+    "source": "strikes/strike14_v19_resolution/strike14a_ebv_notch1_hysteresis.json :: part4_hysteresis_ode_bioelectric_morph",
+    "disclaimer": "Dimensionless conceptual dynamical-systems model illustrating initiation vs. maintenance vs. therapeutic vulnerability; parameters are illustrative and NOT fitted to clinical cohorts.",
+    "equation": "dx/dt = a(G) + b*M + c * x^n / (K^n + x^n) - d*x",
+    "canonical_constants": {
+      "b": 1.0,
+      "K": 0.5,
+      "n": 4,
+      "d": 1.0
+    },
+    "analytical_thresholds": {
+      "x_inflection": 0.440056,
+      "c_crit_bistability": 0.469393,
+      "c_crit_acquired_autonomy_a0p05": 0.809793,
+      "c_crit_acquired_autonomy_a0p00": 0.877383
+    },
+    "equilibria_at_M0": {
+      "Regime_1_Reversible_x_star": 0.05006,
+      "Regime_5_EBVaGC_x_star": 1.208072,
+      "Regime_3_Irreversible_x_star": 1.376928
+    },
+    "regimes_plotted": {
+      "Regime_1_Reversible": {
+        "parameters": {
+          "a": 0.05,
+          "b": 1.0,
+          "c": 0.6,
+          "K": 0.5,
+          "n": 4,
+          "d": 1.0,
+          "M_pulse": 0.45
+        },
+        "biological_analog": "HPV E6/E7, MCPyV, early H. pylori MALT (reversible upon M->0)",
+        "bifurcation": {
+          "bistable": true,
+          "M_on_ignition_threshold": 0.184371,
+          "M_off_extinction_threshold": 0.143096,
+          "hysteresis_width_deltaM": 0.041275,
+          "irreversible_upon_M_to_0": false,
+          "sn_points": [
+            {
+              "x_sn": 0.334995,
+              "M_sn": 0.184371
+            },
+            {
+              "x_sn": 0.565271,
+              "M_sn": 0.143096
+            }
+          ]
+        },
+        "equilibria_at_M0": [
+          {
+            "x_star": 0.05006,
+            "eigenvalue_fprime": -0.995184,
+            "stability": "stable"
+          }
+        ],
+        "equilibria_at_Mpulse": [
+          {
+            "x_star": 1.072982,
+            "eigenvalue_fprime": -0.903815,
+            "stability": "stable"
+          }
+        ],
+        "pulse_withdrawal_simulation": {
+          "x_initial_M0": 0.05006,
+          "x_pre_pulse": 0.05006,
+          "x_peak_during_M": 1.072982,
+          "x_final_after_M_removed": 0.05006,
+          "retained_high_state_after_M0": false
+        }
+      },
+      "Regime_5_EBVaGC_Intermediate": {
+        "parameters": {
+          "a": 0.12,
+          "b": 1.0,
+          "c": 1.12,
+          "K": 0.5,
+          "n": 4,
+          "d": 1.0,
+          "M_pulse": 0.45
+        },
+        "biological_analog": "EBV+ GC heterogeneity (PMC12724159 / Ozawa 2025): near-autonomous/mixed epigenetic lock-in where MUC1-C/DNMT1 feedback sustains growth after partial viral perturbation in some lines while EBNA1/MUC1-C remains a druggable dependency",
+        "bifurcation": {
+          "bistable": true,
+          "M_on_ignition_threshold": 0.064121,
+          "M_off_extinction_threshold": -0.308913,
+          "hysteresis_width_deltaM": 0.373034,
+          "irreversible_upon_M_to_0": true,
+          "sn_points": [
+            {
+              "x_sn": 0.250785,
+              "M_sn": 0.064121
+            },
+            {
+              "x_sn": 0.709936,
+              "M_sn": -0.308913
+            }
+          ]
+        },
+        "equilibria_at_M0": [
+          {
+            "x_star": 0.124255,
+            "eigenvalue_fprime": -0.86353,
+            "stability": "stable"
+          },
+          {
+            "x_star": 0.362545,
+            "eigenvalue_fprime": 1.096511,
+            "stability": "unstable"
+          },
+          {
+            "x_star": 1.208072,
+            "eigenvalue_fprime": -0.897299,
+            "stability": "stable"
+          }
+        ],
+        "equilibria_at_Mpulse": [
+          {
+            "x_star": 1.681308,
+            "eigenvalue_fprime": -0.979481,
+            "stability": "stable"
+          }
+        ],
+        "pulse_withdrawal_simulation": {
+          "x_initial_M0": 0.124255,
+          "x_pre_pulse": 0.124255,
+          "x_peak_during_M": 1.681308,
+          "x_final_after_M_removed": 1.208072,
+          "retained_high_state_after_M0": true
+        }
+      },
+      "Regime_3_Irreversible_Strong": {
+        "parameters": {
+          "a": 0.05,
+          "b": 1.0,
+          "c": 1.35,
+          "K": 0.5,
+          "n": 4,
+          "d": 1.0,
+          "M_pulse": 0.45
+        },
+        "biological_analog": "Hit-and-run / epigenetic & architectural lock-in (e.g., advanced H. pylori-cleared GC, colibactin-mutated CRC, t(11;18) MALT): M_off < 0 so high state survives M->0!",
+        "bifurcation": {
+          "bistable": true,
+          "M_on_ignition_threshold": 0.122206,
+          "M_off_extinction_threshold": -0.427327,
+          "hysteresis_width_deltaM": 0.549533,
+          "irreversible_upon_M_to_0": true,
+          "sn_points": [
+            {
+              "x_sn": 0.233293,
+              "M_sn": 0.122206
+            },
+            {
+              "x_sn": 0.748308,
+              "M_sn": -0.427327
+            }
+          ]
+        },
+        "equilibria_at_M0": [
+          {
+            "x_star": 0.050136,
+            "eigenvalue_fprime": -0.989114,
+            "stability": "stable"
+          },
+          {
+            "x_star": 0.375318,
+            "eigenvalue_fprime": 1.631624,
+            "stability": "unstable"
+          },
+          {
+            "x_star": 1.376928,
+            "eigenvalue_fprime": -0.934121,
+            "stability": "stable"
+          }
+        ],
+        "equilibria_at_Mpulse": [
+          {
+            "x_star": 1.842722,
+            "eigenvalue_fprime": -0.984286,
+            "stability": "stable"
+          }
+        ],
+        "pulse_withdrawal_simulation": {
+          "x_initial_M0": 0.050136,
+          "x_pre_pulse": 0.050136,
+          "x_peak_during_M": 1.842722,
+          "x_final_after_M_removed": 1.376928,
+          "retained_high_state_after_M0": true
+        }
+      },
+      "Regime_4_Germline_Shift": {
+        "parameters": {
+          "a": 0.35,
+          "b": 1.0,
+          "c": 0.9,
+          "K": 0.5,
+          "n": 4,
+          "d": 1.0,
+          "M_pulse": 0.0
+        },
+        "biological_analog": "High host somatic driver load a(G) alone shifts M_on < 0, locking high state at M=0 without microbial trigger",
+        "bifurcation": {
+          "bistable": true,
+          "M_on_ignition_threshold": -0.15045,
+          "M_off_extinction_threshold": -0.367034,
+          "hysteresis_width_deltaM": 0.216584,
+          "irreversible_upon_M_to_0": true,
+          "sn_points": [
+            {
+              "x_sn": 0.274358,
+              "M_sn": -0.15045
+            },
+            {
+              "x_sn": 0.663597,
+              "M_sn": -0.367034
+            }
+          ]
+        },
+        "equilibria_at_M0": [
+          {
+            "x_star": 1.225753,
+            "eigenvalue_fprime": -0.923008,
+            "stability": "stable"
+          }
+        ],
+        "equilibria_at_Mpulse": [
+          {
+            "x_star": 1.225753,
+            "eigenvalue_fprime": -0.923008,
+            "stability": "stable"
+          }
+        ],
+        "pulse_withdrawal_simulation": {
+          "x_initial_M0": 1.225753,
+          "x_pre_pulse": 1.225753,
+          "x_peak_during_M": 1.225753,
+          "x_final_after_M_removed": 1.225753,
+          "retained_high_state_after_M0": true
+        }
+      }
+    },
+    "germline_illustrative_cusp_shift": {
+      "a_base": 0.05,
+      "a_germline_illustrated": 0.2,
+      "delta_a": 0.15,
+      "c_auto_at_a_base": 0.8098,
+      "c_auto_at_a_germline": 0.5889
+    },
+    "biological_anchors": {
+      "colibactin_SBS88_pks_neg": "148/169 (87.6%) per Diaz-Gay 2025 / v21.md",
+      "EBVaGC": "CPTAC-GC (TP53 mut 7.7%) + GSE270984 (MUC1-C KD DNMT_UHRF1 -1.33 SD)",
+      "Parreno_2024": "Transient PRC1 Polycomb depletion -> irreversible tumor without driver mutations"
+    }
+  },
+  "Figure_3": {
+    "panel_A_tcga_drivers": {
+      "source": "strikes/strike8_functional_fixedG/strike8b_geo_fixedG_results.json :: tcga_driver_benchmarks",
+      "rows": [
+        {
+          "cohort": "BRCA",
+          "panel": "EMT_signed",
+          "n_drivers": 7,
+          "min": 0.009,
+          "median": 0.112,
+          "max": 0.295,
+          "max_driver": "CDH1",
+          "max_signed": 0.295
+        },
+        {
+          "cohort": "STAD",
+          "panel": "YAP_TEAD",
+          "n_drivers": 10,
+          "min": 0.01,
+          "median": 0.134,
+          "max": 0.383,
+          "max_driver": "CDH1",
+          "max_signed": 0.383
+        },
+        {
+          "cohort": "COADREAD",
+          "panel": "EMT_signed",
+          "n_drivers": 10,
+          "min": 0.057,
+          "median": 0.205,
+          "max": 0.306,
+          "max_driver": "CDH1",
+          "max_signed": 0.306
+        },
+        {
+          "cohort": "COADREAD",
+          "panel": "NFkB_targets",
+          "n_drivers": 10,
+          "min": 0.081,
+          "median": 0.282,
+          "max": 0.591,
+          "max_driver": "BRAF",
+          "max_signed": 0.591
+        },
+        {
+          "cohort": "STAD",
+          "panel": "EMT_signed",
+          "n_drivers": 10,
+          "min": 0.188,
+          "median": 0.286,
+          "max": 0.74,
+          "max_driver": "CDH1",
+          "max_signed": 0.74
+        }
+      ],
+      "pos_ctrl_STAD_CDH1_EMT": 0.74,
+      "pos_ctrl_BRCA_TP53_Prolif": 0.974
+    },
+    "panel_A_geo_fixedG": [
+      {
+        "label": "GSE127887 \u00b7 Matrix Stiffness\n(SUM159 8 vs 0.5 kPa, n=3v3)",
+        "pts": [
+          [
+            "EMT",
+            0.4313
+          ],
+          [
+            "YAP",
+            0.5837
+          ],
+          [
+            "Prolif",
+            0.6123
+          ]
+        ],
+        "color": "#E69F00",
+        "note": "EMT 0.43 \u00b7 YAP 0.58 \u00b7 Prolif 0.61 SD",
+        "source": "strike8b_geo_fixedG_results.json :: Axis1B_GSE127887"
+      },
+      {
+        "label": "GSE42125 \u00b7 3D lrECM Reversion\n(HMT-3522 T4-2, n=3v3)",
+        "pts": [
+          [
+            "Prolif",
+            0.4111
+          ],
+          [
+            "EMT",
+            0.5987
+          ],
+          [
+            "NF-\u03baB",
+            0.7337
+          ]
+        ],
+        "color": "#009E73",
+        "note": "EMT 0.60 \u00b7 NF-\u03baB 0.73 SD",
+        "source": "strike8b_geo_fixedG_results.json :: PeerVerified_Axis1A_GSE42125"
+      },
+      {
+        "label": "GSE245617 \u00b7 Single Gene Fn \u0394radD\n(HCT116 WT vs \u0394radD, n=3v3)",
+        "pts": [
+          [
+            "EMT_signed",
+            0.3884
+          ],
+          [
+            "Ion10",
+            0.5381
+          ],
+          [
+            "NF-\u03baB",
+            0.7824
+          ]
+        ],
+        "color": "#D55E00",
+        "note": "Ion10 0.54 \u00b7 NF-\u03baB 0.78 SD",
+        "source": "strike11a_gse245617_fn_radD.json :: FnWT_vs_FnDeltaRadD_SingleBacterialGene_n3v3"
+      },
+      {
+        "label": "GSE270984 \u00b7 EBVaGC MUC1-C KD\n(YCCEL1/SNU719, n=3v3, CPTAC)",
+        "pts": [
+          [
+            "DNMT/UHRF1_SNU719",
+            0.273
+          ],
+          [
+            "DNMT/UHRF1_YCCEL1",
+            1.3259
+          ]
+        ],
+        "color": "#CC79A7",
+        "note": "DNMT/UHRF1 0.27\u20131.33 SD (concordant \u2212; Ion6 0.00\u20130.05)",
+        "source": "strike14a_part1_gse270984.json :: YCCEL1_3v3 / SNU719_3v3 (concordant DNMT_UHRF1; opposite-signed ISR DOX control excluded)"
+      },
+      {
+        "label": "GSE241656 \u00b7 Cell-Free Fn EVs\n(DLD-1 OMVs vs PBS, n=3v3)",
+        "pts": [
+          [
+            "YAP",
+            0.508
+          ],
+          [
+            "NF-\u03baB",
+            2.73
+          ]
+        ],
+        "color": "#D55E00",
+        "note": "YAP 0.51 \u00b7 NF-\u03baB 2.73 SD",
+        "source": "strike8b_geo_fixedG_results.json :: Axis3A_EV_GSE241656"
+      },
+      {
+        "label": "GSE275727 \u00b7 Live CagA+ H. pylori\n(AGS WT 5h vs Ctrl 5h, n=3v3)",
+        "pts": [
+          [
+            "Prolif",
+            0.9014
+          ],
+          [
+            "YAP",
+            1.4517
+          ],
+          [
+            "NF-\u03baB",
+            3.9662
+          ]
+        ],
+        "color": "#D55E00",
+        "note": "YAP 1.45 \u00b7 NF-\u03baB 3.97 SD",
+        "source": "strike8b_geo_fixedG_results.json :: Axis3B_GSE275727 (5h matched)"
+      }
+    ],
+    "panel_A_GSE330466_VGF_vs_EGF_native_log2CPM": {
+      "source": "strikes/strike15_v20_resolution/bioelectric_15c_gse330466_audit.json :: s2_and_bio_pathway_audit.S2::G1S_E2F",
+      "4h_mean_lfc": 0.2861,
+      "4h_welch_p": 0.11888,
+      "8h_mean_lfc": -0.4518,
+      "8h_welch_p": 0.00645,
+      "note": "3v3 biological-sample inference only (exact permutation floor = 0.1000); plotted on native log2CPM scale rather than mixed onto TCGA SD axis."
+    },
+    "panel_B1_cbioportal_992_pairs": {
+      "source": "strikes/strike8_functional_fixedG/strike8c_longitudinal/strike8c_master_verified_ledger.json",
+      "total_clonally_verified": 992,
+      "cohorts": [
+        {
+          "studyId": "egc_msk_2017",
+          "label": "Esophagogastric\n(egc_msk_2017, n=20)",
+          "zero_n": 13,
+          "den": 20,
+          "zero_pct": 65.0,
+          "gained_pct": 35.0,
+          "field": "lin_zero_new_var_cna"
+        },
+        {
+          "studyId": "paired_bladder_2022",
+          "label": "Urothelial / Bladder\n(paired_bladder, n=146)",
+          "zero_n": 88,
+          "den": 146,
+          "zero_pct": 60.3,
+          "gained_pct": 39.7,
+          "field": "lin_zero_new_var_cna"
+        },
+        {
+          "studyId": "crc_msk_2026",
+          "label": "Colorectal\n(crc_msk_2026, n=208)",
+          "zero_n": 125,
+          "den": 208,
+          "zero_pct": 60.1,
+          "gained_pct": 39.9,
+          "field": "lin_zero_new_var_cna"
+        },
+        {
+          "studyId": "msk_impact_2017",
+          "label": "Pan-Cancer Solid\n(msk_impact, n=200)",
+          "zero_n": 103,
+          "den": 200,
+          "zero_pct": 51.5,
+          "gained_pct": 48.5,
+          "field": "core45_zero_new_var_cna"
+        },
+        {
+          "studyId": "luad_mskcc_2023_met_organotropism",
+          "label": "Lung Adenocarcinoma\n(luad_mskcc, n=140)",
+          "zero_n": 69,
+          "den": 140,
+          "zero_pct": 49.3,
+          "gained_pct": 50.7,
+          "field": "lin_zero_new_var_cna"
+        },
+        {
+          "studyId": "difg_glass",
+          "label": "Diffuse Glioma (I\u2192R)\n(difg_glass, n=272)",
+          "zero_n": 108,
+          "den": 272,
+          "zero_pct": 39.7,
+          "gained_pct": 60.3,
+          "field": "lin_zero_new_var_cna"
+        }
+      ]
+    },
+    "panel_B2_GLASS_fixed_driver_shifts": {
+      "core_5axes_source": "strike8c_master_verified_ledger.json :: difg_glass.paired_dna_rna_audit.strict_24driver_snv_indel_cna_verified",
+      "core_fixed_ge1SD_pct": 48.1,
+      "core_gained_ge1SD_pct": 63.4,
+      "core_mwu_p": 0.0599,
+      "bridge_source": "strikes/strike10_breakthrough_links/strike10c_fixedG_bridge_genes.json :: glass_triple_modality_bridge.summary",
+      "bridge_fixed_ge1SD_pct": 64.4,
+      "bridge_gained_ge1SD_pct": 57.7,
+      "bridge_stable_purity_ge1SD_pct": 55.3,
+      "bridge_mwu_p": 0.9217721175595247
+    }
+  },
+  "Figure_4": {
+    "panel_A1_MS2_CID30": {
+      "source": "strikes/strike2a_pdc000621_ms2/pdc000621_id_nih_ms2_hits.json :: pos_hits.ImP_vs_MIAA_141 (ID_NIH_01_pos.raw, scan 825)",
+      "ref_source": "strikes/strike2a_pdc000621_ms2/local_ms2_audit_and_pubchem_refs.json :: pubchem_ms2['1-MIAA (1-methylimidazole-4-acetic acid)']",
+      "scan": 825,
+      "rt_min": 2.6011,
+      "filter": "FTMS + p ESI d Full ms2 141.0658@cid30.00 [40.0000-152.0000]",
+      "peak_123": [
+        123.05495,
+        59389.8,
+        53.03
+      ],
+      "peak_95": [
+        95.0602,
+        3076.5,
+        2.75
+      ],
+      "ratio_123_over_95_rounded": 18.9,
+      "ratio_123_over_95_exact": 19.3,
+      "ref_1MIAA_2140_peaks": [
+        [
+          95.0,
+          100.0
+        ],
+        [
+          141.0,
+          68.1
+        ],
+        [
+          123.0,
+          7.35
+        ]
+      ],
+      "ref_1MIAA_ratio": 0.0735,
+      "inversion_fold": 257
+    },
+    "panel_A2_HAL_x_UrdA": {
+      "source": "strikes/strike16_v21_resolution/strike16a_part2_crossfeeding_models.json :: pdc000621_raw_n13.per_case_table",
+      "n_cases": 13,
+      "C3L_06774": {
+        "sid": "C3L.06774.T",
+        "pk1_MIAA": 18321.5,
+        "pk2_ImP": 10251.0,
+        "pk2_over_pk1": 0.56,
+        "M_UrdA_YM_all": 0.48,
+        "M_UrdA_Tyr373": 0.456,
+        "M_UrdA_Met373": 0.038,
+        "M_Fuso_HisFrdA4": 0.86,
+        "M_Fuso_HAL_pos": 6.841,
+        "M_Fuso_NecGoni2": 6.837,
+        "M_HAL_all": 6.842,
+        "M_Selenomonas": 1.007,
+        "met_Urocanate": 23.07
+      },
+      "C3L_09227": {
+        "sid": "C3L.09227.T",
+        "pk1_MIAA": 12616.8,
+        "pk2_ImP": 5938167.0,
+        "pk2_over_pk1": 470.657,
+        "M_UrdA_YM_all": 5.644,
+        "M_UrdA_Tyr373": 5.622,
+        "M_UrdA_Met373": 1.987,
+        "M_Fuso_HisFrdA4": 4.525,
+        "M_Fuso_HAL_pos": 4.961,
+        "M_Fuso_NecGoni2": 0.203,
+        "M_HAL_all": 9.078,
+        "M_Selenomonas": 6.149,
+        "met_Urocanate": 27.438
+      },
+      "CPTAC_GC_ImP_over_His_B3": {
+        "beta_int": 0.2931,
+        "p_hc3": 0.0006335
+      }
+    },
+    "panel_A3_PncA_x_NAPRT": {
+      "source": "strikes/strike16_v21_resolution/strike16c_part2_stats_fixes.json :: part2B_direct_joint_interaction_difference_test.models.B3_Plus_16_EcoTyper_CellStates",
+      "beta_M_pncA_x_NAPRT": 0.3043,
+      "se_M_pncA": 0.107,
+      "p_M_pncA": 0.005283,
+      "beta_Hpylori_x_NAPRT": -0.0347,
+      "se_Hpylori": 0.1117,
+      "p_Hpylori": 0.7569,
+      "delta_beta_int": 0.339,
+      "p_delta": 0.01564,
+      "boot_95CI": [
+        0.0459,
+        0.6539
+      ]
+    },
+    "panel_B_4way_collateral_matrix": {
+      "source": "strikes/strike12_final_unifiers/strike12a_gemcitabine_gxm.json :: partA_gemcitabine_and_4way_collateral_map.four_way_collateral_matrix",
+      "SLC29A1": {
+        "GEM_CTRP": -0.1133,
+        "DHODHi": 0.1422,
+        "NAMPTi_Dap": -0.2344
+      },
+      "CDA": {
+        "GEM_CTRP": 0.1126,
+        "DHODHi": -0.0942,
+        "NAMPTi_Dap": 0.1646
+      },
+      "NNMT": {
+        "GEM_CTRP": 0.1404,
+        "RSL3": -0.1183,
+        "ML210": -0.1384,
+        "GPX4": -0.1701
+      },
+      "KYNU": {
+        "STF31": 0.1355,
+        "KPT9274": 0.1788,
+        "DHODHi": -0.1008
+      },
+      "IDO1": {
+        "Dap": 0.1571,
+        "GPX4": -0.0909,
+        "GEM_GDSC2": -0.1452
+      },
+      "NAPRT": {
+        "STF31": 0.1628,
+        "GPX4": 0.116
+      },
+      "GEM_vs_STF31_coresistance": {
+        "n": 518,
+        "rho_adj_GL": 0.4126,
+        "p_adj_GL": 1.03e-22
+      },
+      "strike18b_growth_media_and_slfn11_audit": {
+        "source": "strikes/strike18_v23_resolution/strike18b_growth_dominance_rossiter.json :: part1_growth_rate_media_ce_slfn11_audit",
+        "tier1_median_abs_rho_retention_pct": 91.1,
+        "tier2_median_abs_rho_retention_pct": 94.0,
+        "CTRP_GEM_Delta_over_T1_plus_SLFN11": 0.0384,
+        "CTRP_GEM_p_NB_over_T1_plus_SLFN11": 0.01488,
+        "surviving_axes": [
+          "NNMT",
+          "KYNU",
+          "IDO1",
+          "NAPRT",
+          "AIFM2",
+          "SLC29A1->DHODHi/Daporinad",
+          "GEM<->NAMPTi co-resistance"
+        ],
+        "attenuated_under_growth_media": [
+          "SLC29A1->GEM_CTRP_AUC",
+          "CDA->GEM_CTRP_AUC"
+        ]
+      },
+      "clinical_anchors": "ESPAC-3 (Greenhalf 2014, 10D7G2 n=380, mOS 26.2 vs 17.1 mo, P=0.002); RTOG 9704 (Farrell 2009, HR=0.40, P=0.004); Marechal 2012 (n=434, hENT1 P_int=0.0007); bounded by SP120 negatives (LEAP/CONKO-001)."
+    }
+  }
+}
