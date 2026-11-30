@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0",
   "repository": "r3l1c7/operational-sterility-oncology",
+  "version": "1.0.1",
   "concept_doi": "10.5281/zenodo.24669249",
   "file_count": 42,
   "files": [
@@ -8,7 +9,7 @@
       "relative_path": "CITATION.cff",
       "category": "root",
       "size_bytes": 702,
-      "sha256": "3435ee18830a16a1582cd34198351872b7ba6cabd1c24efd34831931a82a8a76"
+      "sha256": "f232897a9ff9b43ac0d859ac482670cde2be6f973a68163f6f8a25ad25faedfd"
     },
     {
       "relative_path": "docs/data.js",
@@ -20,7 +21,7 @@
       "relative_path": "docs/index.html",
       "category": "docs",
       "size_bytes": 42108,
-      "sha256": "7b5bbb16e582af5840b7f180b5928b73d2b16a45d7cdc5ecdf790d286a3467ab"
+      "sha256": "35d20471f953c9aaf258ea1a6105b747334eda2686438903929263e6b0d7fe9f"
     },
     {
       "relative_path": "figures/figure5_data_provenance.json",
@@ -128,7 +129,7 @@
       "relative_path": "README.md",
       "category": "root",
       "size_bytes": 7189,
-      "sha256": "a9bdbeceadc8a4535a1df9eae1978cb41ba802e3f19580d85dffee87eb9f5f2b"
+      "sha256": "908f159c9fd2372ffefae54c84a158124ff2025ab68ddf9632b996be7f5b847d"
     },
     {
       "relative_path": "reproducibility_capsule/build_accessions_and_enzymology_exports.py",

@@ -1,6 +1,6 @@
 # Operational Sterility & the Predictive-Dominance Boundary of Cancer
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24669250.svg)](https://doi.org/10.5281/zenodo.24669250)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24669249.svg)](https://doi.org/10.5281/zenodo.24669249)
 [![License: CC0-1.0 / MIT](https://img.shields.io/badge/License-CC0_1.0_%2F_MIT-emerald.svg)](LICENSE)
 [![Interactive Explorer](https://img.shields.io/badge/Interactive_Web_Explorer-Live_on_GitHub_Pages-22d3ee.svg)](https://r3l1c7.github.io/operational-sterility-oncology/)
 [![UnsolvedScience PR #183](https://img.shields.io/badge/UnsolvedScience.org-PR_%23183_CI_Green-10b981.svg)](https://github.com/Okidoki9903/unsolved-science/pull/183)
