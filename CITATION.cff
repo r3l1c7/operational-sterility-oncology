@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "All data, manuscripts, figures, and experiments are CC0/MIT. Cite if helpful, or run and publish freely with zero authorship requirement."
 title: "Operational Sterility and the Predictive-Dominance Boundary of Cancer"
 version: "1.0.0"
+doi: "10.5281/zenodo.24669250"
 date-released: "2026-11-30"
 authors:
   - alias: "r3l1c7"
